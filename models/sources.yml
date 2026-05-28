@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: retail
+    database: DASH_DB_SI
+    schema: RETAIL
+    tables:
+      - name: sales
+        description: Daily sales transactions by region and product
+      - name: products
+        description: Product catalog with names and categories

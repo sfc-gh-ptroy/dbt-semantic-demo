@@ -1,0 +1,21 @@
+retail_semantic:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ""
+      user: ""
+      role: ACCOUNTADMIN
+      database: DBT_SEMANTIC_DEMO
+      warehouse: COMPUTE_WH
+      schema: DEV
+      threads: 4
+    prod:
+      type: snowflake
+      account: ""
+      user: ""
+      role: ACCOUNTADMIN
+      database: DBT_SEMANTIC_DEMO
+      warehouse: COMPUTE_WH
+      schema: PROD
+      threads: 4

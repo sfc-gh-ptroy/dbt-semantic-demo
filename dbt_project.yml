@@ -1,0 +1,13 @@
+name: 'retail_semantic'
+version: '1.0.0'
+profile: 'retail_semantic'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  retail_semantic:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,247 @@
+
+
+============================== 07:02:25.380533 | 37a127b7-9098-45e9-a54f-ba6ffe99fb41 ==============================
+[0m07:02:25.380533 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:02:25.381783 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt/', 'version_check': 'True', 'debug': 'False', 'log_path': '/tmp/dbt/logs', 'fail_fast': 'False', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt ', 'log_format': 'default', 'static_parser': 'True', 'target_path': '/tmp/dbt/target/', 'introspect': 'True', 'send_anonymous_usage_stats': 'False'}
+[0m07:02:25.460912 [error] [Dummy-1   ]:  adapter: Invalid profile: 'user' is a required property.
+[0m07:02:25.786288 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:02:26.355519 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:02:26.358603 [info ] [Dummy-1   ]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m07:02:28.319402 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:02:28.322159 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:02:28.366566 [info ] [Dummy-1   ]: Found 4 models, 2 sources, 475 macros
+[0m07:02:28.369614 [info ] [Dummy-1   ]: 
+[0m07:02:28.370277 [info ] [Dummy-1   ]: Concurrency: 4 threads (target='dev')
+[0m07:02:28.370757 [info ] [Dummy-1   ]: 
+[0m07:02:28.371610 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:02:28.379259 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SEMANTIC_DEMO_DEV'
+[0m07:02:28.493074 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:02:28.493801 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:02:28.494348 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:02:29.207511 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.713 seconds
+[0m07:02:29.213756 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:02:29.214414 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+show objects in DBT_SEMANTIC_DEMO.DEV
+    limit 10000
+    
+;
+[0m07:02:29.458038 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.243 seconds
+[0m07:02:29.461297 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:02:29.461955 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:02:29.574941 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.112 seconds
+[0m07:02:29.586169 [debug] [Thread-2 (]: Began running node model.retail_semantic.sales_semantic_view
+[0m07:02:29.586972 [debug] [Thread-3 (]: Began running node model.retail_semantic.stg_products
+[0m07:02:29.587698 [debug] [Thread-4 (]: Began running node model.retail_semantic.stg_sales
+[0m07:02:29.588738 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SEMANTIC_DEMO_DEV, now model.retail_semantic.sales_semantic_view)
+[0m07:02:29.590233 [debug] [Thread-3 (]: Acquiring new snowflake connection 'model.retail_semantic.stg_products'
+[0m07:02:29.591153 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.retail_semantic.stg_sales'
+[0m07:02:29.591847 [debug] [Thread-2 (]: Began compiling node model.retail_semantic.sales_semantic_view
+[0m07:02:29.592500 [debug] [Thread-3 (]: Began compiling node model.retail_semantic.stg_products
+[0m07:02:29.593125 [debug] [Thread-4 (]: Began compiling node model.retail_semantic.stg_sales
+[0m07:02:29.605601 [debug] [Thread-2 (]: Writing injected SQL for node "model.retail_semantic.sales_semantic_view"
+[0m07:02:29.613769 [debug] [Thread-3 (]: Writing injected SQL for node "model.retail_semantic.stg_products"
+[0m07:02:29.620792 [debug] [Thread-4 (]: Writing injected SQL for node "model.retail_semantic.stg_sales"
+[0m07:02:29.623547 [debug] [Thread-2 (]: Finished running node model.retail_semantic.sales_semantic_view
+[0m07:02:29.624432 [debug] [Thread-3 (]: Began executing node model.retail_semantic.stg_products
+[0m07:02:29.625083 [debug] [Thread-4 (]: Began executing node model.retail_semantic.stg_sales
+[0m07:02:29.626495 [debug] [Thread-3 (]: Finished running node model.retail_semantic.stg_products
+[0m07:02:29.627635 [debug] [Thread-4 (]: Finished running node model.retail_semantic.stg_sales
+[0m07:02:29.629619 [debug] [Thread-5 (]: Began running node model.retail_semantic.fct_sales
+[0m07:02:29.630836 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.retail_semantic.fct_sales'
+[0m07:02:29.631469 [debug] [Thread-5 (]: Began compiling node model.retail_semantic.fct_sales
+[0m07:02:29.638090 [debug] [Thread-5 (]: Writing injected SQL for node "model.retail_semantic.fct_sales"
+[0m07:02:29.639399 [debug] [Thread-5 (]: Began executing node model.retail_semantic.fct_sales
+[0m07:02:29.640543 [debug] [Thread-5 (]: Finished running node model.retail_semantic.fct_sales
+[0m07:02:29.643463 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:02:29.644092 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.sales_semantic_view' was properly closed.
+[0m07:02:29.644612 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.stg_products' was properly closed.
+[0m07:02:29.645094 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.stg_sales' was properly closed.
+[0m07:02:29.645542 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.fct_sales' was properly closed.
+[0m07:02:29.646935 [debug] [Dummy-1   ]: Command end result
+[0m07:02:29.679663 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:02:29.682456 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:02:29.692129 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:02:29.694328 [debug] [Dummy-1   ]: Resource report: {"command_name": "compile", "command_success": true, "command_wall_clock_time": 4.4220934, "process_in_blocks": "0", "process_kernel_time": 1.24, "process_mem_max_rss": "503612", "process_out_blocks": "0", "process_user_time": 6.71}
+[0m07:02:29.695135 [debug] [Dummy-1   ]: Command `cli compile` succeeded at 07:02:29.694827 after 4.42 seconds
+[0m07:02:29.695748 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:03:51.930622 | 363c5707-040e-40cc-9d50-3ba51b5e5696 ==============================
+[0m07:03:51.930622 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:03:51.931856 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'profiles_dir': '/tmp/dbt/', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'static_parser': 'True', 'invocation_command': 'dbt ', 'target_path': '/tmp/dbt/target/', 'log_format': 'default', 'send_anonymous_usage_stats': 'False'}
+[0m07:03:52.008951 [error] [Dummy-1   ]:  adapter: Invalid profile: 'user' is a required property.
+[0m07:03:52.326931 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:03:52.897724 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:03:53.149066 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:03:53.149789 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:03:53.424160 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:03:53.427102 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:03:53.509043 [info ] [Dummy-1   ]: Found 4 models, 2 sources, 475 macros
+[0m07:03:53.512272 [info ] [Dummy-1   ]: 
+[0m07:03:53.512927 [info ] [Dummy-1   ]: Concurrency: 4 threads (target='dev')
+[0m07:03:53.513407 [info ] [Dummy-1   ]: 
+[0m07:03:53.514276 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:03:53.522051 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SEMANTIC_DEMO'
+[0m07:03:53.633204 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO"
+[0m07:03:53.633903 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO"} */
+show terse schemas in database DBT_SEMANTIC_DEMO
+    limit 10000
+[0m07:03:53.634413 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:03:54.196138 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.562 seconds
+[0m07:03:54.201113 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_DBT_SEMANTIC_DEMO_DEV'
+[0m07:03:54.218923 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:03:54.219603 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:03:54.220101 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:03:54.940774 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.720 seconds
+[0m07:03:54.947038 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:03:54.947734 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+show objects in DBT_SEMANTIC_DEMO.DEV
+    limit 10000
+    
+;
+[0m07:03:55.077428 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.129 seconds
+[0m07:03:55.080408 [debug] [ThreadPool]: Using snowflake connection "list_DBT_SEMANTIC_DEMO_DEV"
+[0m07:03:55.081035 [debug] [ThreadPool]: On list_DBT_SEMANTIC_DEMO_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "list_DBT_SEMANTIC_DEMO_DEV"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:03:55.183032 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.101 seconds
+[0m07:03:55.194180 [debug] [Thread-2 (]: Began running node model.retail_semantic.sales_semantic_view
+[0m07:03:55.194988 [debug] [Thread-3 (]: Began running node model.retail_semantic.stg_products
+[0m07:03:55.195718 [debug] [Thread-4 (]: Began running node model.retail_semantic.stg_sales
+[0m07:03:55.196574 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_DBT_SEMANTIC_DEMO_DEV, now model.retail_semantic.sales_semantic_view)
+[0m07:03:55.197506 [info ] [Thread-3 (]: 1 of 3 START sql view model DEV.stg_products ................................... [RUN]
+[0m07:03:55.198425 [info ] [Thread-4 (]: 2 of 3 START sql view model DEV.stg_sales ...................................... [RUN]
+[0m07:03:55.199171 [debug] [Thread-2 (]: Began compiling node model.retail_semantic.sales_semantic_view
+[0m07:03:55.199912 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_DBT_SEMANTIC_DEMO, now model.retail_semantic.stg_products)
+[0m07:03:55.200734 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.retail_semantic.stg_sales'
+[0m07:03:55.213062 [debug] [Thread-2 (]: Writing injected SQL for node "model.retail_semantic.sales_semantic_view"
+[0m07:03:55.213829 [debug] [Thread-3 (]: Began compiling node model.retail_semantic.stg_products
+[0m07:03:55.214466 [debug] [Thread-4 (]: Began compiling node model.retail_semantic.stg_sales
+[0m07:03:55.222289 [debug] [Thread-2 (]: Finished running node model.retail_semantic.sales_semantic_view
+[0m07:03:55.225393 [debug] [Thread-3 (]: Writing injected SQL for node "model.retail_semantic.stg_products"
+[0m07:03:55.232172 [debug] [Thread-4 (]: Writing injected SQL for node "model.retail_semantic.stg_sales"
+[0m07:03:55.233741 [debug] [Thread-3 (]: Began executing node model.retail_semantic.stg_products
+[0m07:03:55.241012 [debug] [Thread-4 (]: Began executing node model.retail_semantic.stg_sales
+[0m07:03:55.319896 [debug] [Thread-3 (]: Writing runtime sql for node "model.retail_semantic.stg_products"
+[0m07:03:55.320903 [debug] [Thread-4 (]: Writing runtime sql for node "model.retail_semantic.stg_sales"
+[0m07:03:55.323083 [debug] [Thread-3 (]: Using snowflake connection "model.retail_semantic.stg_products"
+[0m07:03:55.324198 [debug] [Thread-4 (]: Using snowflake connection "model.retail_semantic.stg_sales"
+[0m07:03:55.324880 [debug] [Thread-3 (]: On model.retail_semantic.stg_products: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "node_id": "model.retail_semantic.stg_products"} */
+create or replace   view DBT_SEMANTIC_DEMO.DEV.stg_products
+  
+   as (
+    SELECT
+    PRODUCT_ID,
+    PRODUCT_NAME,
+    CATEGORY
+FROM DASH_DB_SI.RETAIL.products
+  );
+[0m07:03:55.325546 [debug] [Thread-4 (]: On model.retail_semantic.stg_sales: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "node_id": "model.retail_semantic.stg_sales"} */
+create or replace   view DBT_SEMANTIC_DEMO.DEV.stg_sales
+  
+   as (
+    SELECT
+    DATE AS sale_date,
+    REGION,
+    PRODUCT_ID,
+    UNITS_SOLD,
+    SALES_AMOUNT
+FROM DASH_DB_SI.RETAIL.sales
+  );
+[0m07:03:55.326152 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m07:03:55.326718 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m07:03:56.175781 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 0.849 seconds
+[0m07:03:56.183627 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 0.857 seconds
+[0m07:03:56.220797 [info ] [Thread-4 (]: 2 of 3 OK created sql view model DEV.stg_sales ................................. [[32mSUCCESS 1[0m in 1.02s]
+[0m07:03:56.221847 [info ] [Thread-3 (]: 1 of 3 OK created sql view model DEV.stg_products .............................. [[32mSUCCESS 1[0m in 1.02s]
+[0m07:03:56.222850 [debug] [Thread-4 (]: Finished running node model.retail_semantic.stg_sales
+[0m07:03:56.223764 [debug] [Thread-3 (]: Finished running node model.retail_semantic.stg_products
+[0m07:03:56.225485 [debug] [Thread-5 (]: Began running node model.retail_semantic.fct_sales
+[0m07:03:56.226619 [info ] [Thread-5 (]: 3 of 3 START sql table model DEV.fct_sales ..................................... [RUN]
+[0m07:03:56.227540 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.retail_semantic.fct_sales'
+[0m07:03:56.228110 [debug] [Thread-5 (]: Began compiling node model.retail_semantic.fct_sales
+[0m07:03:56.237638 [debug] [Thread-5 (]: Writing injected SQL for node "model.retail_semantic.fct_sales"
+[0m07:03:56.238729 [debug] [Thread-5 (]: Began executing node model.retail_semantic.fct_sales
+[0m07:03:56.275097 [debug] [Thread-5 (]: Writing runtime sql for node "model.retail_semantic.fct_sales"
+[0m07:03:56.276844 [debug] [Thread-5 (]: Using snowflake connection "model.retail_semantic.fct_sales"
+[0m07:03:56.277539 [debug] [Thread-5 (]: On model.retail_semantic.fct_sales: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "node_id": "model.retail_semantic.fct_sales"} */
+create or replace transient table DBT_SEMANTIC_DEMO.DEV.fct_sales
+         as
+        (SELECT
+    s.sale_date,
+    s.region,
+    p.product_name,
+    p.category,
+    s.units_sold,
+    s.sales_amount
+FROM DBT_SEMANTIC_DEMO.DEV.stg_sales s
+JOIN DBT_SEMANTIC_DEMO.DEV.stg_products p ON s.product_id = p.product_id
+        );
+[0m07:03:56.278110 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m07:03:58.350954 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 2.073 seconds
+[0m07:03:58.354771 [info ] [Thread-5 (]: 3 of 3 OK created sql table model DEV.fct_sales ................................ [[32mSUCCESS 1[0m in 2.13s]
+[0m07:03:58.355815 [debug] [Thread-5 (]: Finished running node model.retail_semantic.fct_sales
+[0m07:03:58.359546 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:03:58.360309 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.stg_products' was properly closed.
+[0m07:03:58.360794 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.sales_semantic_view' was properly closed.
+[0m07:03:58.361236 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.stg_sales' was properly closed.
+[0m07:03:58.361675 [debug] [Dummy-1   ]: Connection 'model.retail_semantic.fct_sales' was properly closed.
+[0m07:03:58.362298 [info ] [Dummy-1   ]: 
+[0m07:03:58.362846 [info ] [Dummy-1   ]: Finished running 1 table model, 2 view models in 0 hours 0 minutes and 4.85 seconds (4.85s).
+[0m07:03:58.364271 [debug] [Dummy-1   ]: Command end result
+[0m07:03:58.397868 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:03:58.400837 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:03:58.409519 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:03:58.410112 [info ] [Dummy-1   ]: 
+[0m07:03:58.410797 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m07:03:58.411337 [info ] [Dummy-1   ]: 
+[0m07:03:58.411869 [info ] [Dummy-1   ]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[0m07:03:58.413899 [debug] [Dummy-1   ]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 6.5890055, "process_in_blocks": "0", "process_kernel_time": 1.24, "process_mem_max_rss": "448856", "process_out_blocks": "0", "process_user_time": 5.61}
+[0m07:03:58.414642 [debug] [Dummy-1   ]: Command `cli build` succeeded at 07:03:58.414360 after 6.59 seconds
+[0m07:03:58.415247 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:04:35.693341 | bfeb98a7-84cf-4cf3-a03d-58a34ea78c37 ==============================
+[0m07:04:35.693341 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:04:35.694556 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'profiles_dir': '/tmp/dbt/', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'target_path': 'None', 'invocation_command': 'dbt ', 'send_anonymous_usage_stats': 'False'}
+[0m07:04:35.770037 [error] [Dummy-1   ]:  adapter: Invalid profile: 'user' is a required property.
+[0m07:04:36.081390 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:04:36.650177 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:04:36.899681 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:04:36.900373 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:04:37.185332 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:04:37.188149 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:04:37.217356 [info ] [Dummy-1   ]: Found 4 models, 2 sources, 475 macros
+[0m07:04:37.218487 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'macro_deploy_semantic_view'
+[0m07:04:37.323584 [debug] [Dummy-1   ]: Using snowflake connection "macro_deploy_semantic_view"
+[0m07:04:37.324322 [debug] [Dummy-1   ]: On macro_deploy_semantic_view: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "retail_semantic", "target_name": "dev", "connection_name": "macro_deploy_semantic_view"} */
+CREATE OR REPLACE SEMANTIC VIEW DBT_SEMANTIC_DEMO.DEV.SALES_SEMANTIC_VIEW
+      TABLES (
+        fct_sales AS DBT_SEMANTIC_DEMO.DEV.FCT_SALES
+      )
+      FACTS (
+        fct_sales.units_sold AS units_sold,
+        fct_sales.sales_amount AS sales_amount
+      )
+      DIMENSIONS (
+        fct_sales.sale_date AS sale_date,
+        fct_sales.region AS region,
+        fct_sales.product_name AS product_name,
+        fct_sales.category AS category
+      )
+      METRICS (
+        total_revenue AS SUM(fct_sales.sales_amount),
+        total_units AS SUM(fct_sales.units_sold),
+        avg_order_value AS AVG(fct_sales.sales_amount)
+      )
+      COMMENT = 'Retail sales semantic view for Cortex Analyst'
+[0m07:04:37.324908 [debug] [Dummy-1   ]: Opening a new connection, currently in state init
+[0m07:04:38.491087 [debug] [Dummy-1   ]: SQL status: SUCCESS 1 in 1.166 seconds
+[0m07:04:38.493299 [info ] [Dummy-1   ]: Semantic view deployed to DBT_SEMANTIC_DEMO.DEV
+[0m07:04:38.503467 [debug] [Dummy-1   ]: Wrote artifact RunResultsArtifact to /tmp/dbt/target/run_results.json
+[0m07:04:38.505539 [debug] [Dummy-1   ]: Resource report: {"command_name": "run-operation", "command_success": true, "command_wall_clock_time": 2.9160457, "process_in_blocks": "0", "process_kernel_time": 0.94, "process_mem_max_rss": "407064", "process_out_blocks": "0", "process_user_time": 5.21}
+[0m07:04:38.506312 [debug] [Dummy-1   ]: Command `cli run-operation` succeeded at 07:04:38.506017 after 2.92 seconds
+[0m07:04:38.506892 [debug] [Dummy-1   ]: Connection 'macro_deploy_semantic_view' was properly closed.
+[0m07:04:38.507406 [debug] [Dummy-1   ]: Flushing usage events
